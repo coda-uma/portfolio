@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>coda-uma — Small websites &amp; fast automation</title>
+<meta name="description" content="I build clean one-page websites for local businesses and self-updating trackers/dashboards. Fixed price, 48-hour delivery.">
+<meta property="og:title" content="coda-uma — Small websites & fast automation">
+<meta property="og:description" content="Fixed-price one-page websites in 48 hours and automated trackers built to run themselves.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+  :root{--bg:#0a1018;--bg2:#101a26;--panel:#152233;--line:#24364c;--ink:#f4f8fc;--soft:#b7c6d6;--mute:#8197ac;--accent:#ff6d00;--accent2:#ffb347;--cyan:#2fd6e8;--lime:#b6ff3b;--radius:18px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:20;background:rgba(10,16,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;text-decoration:none}
+  .brand i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:inline-block;box-shadow:0 0 14px var(--lime)}
+  .links{display:flex;gap:20px;font-size:15px}
+  .links a{text-decoration:none;color:var(--soft)}
+  .links a:hover{color:#fff}
+  @media(max-width:640px){.links{display:none}}
+  .hero{padding:78px 0 54px;background:radial-gradient(700px 380px at 85% 10%,rgba(47,214,232,.16),transparent 65%),radial-gradient(520px 320px at 5% 85%,rgba(255,109,0,.16),transparent 65%)}
+  .eyebrow{font-family:Consolas,monospace;font-size:13px;letter-spacing:2.4px;color:var(--accent2);text-transform:uppercase;margin:0 0 16px}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.03;margin:0 0 20px;letter-spacing:-1.5px}
+  h1 span{color:var(--accent)}
+  .lead{font-size:clamp(17px,2.1vw,21px);color:var(--soft);max-width:660px;margin:0 0 30px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:1px solid transparent}
+  .btn.primary{background:var(--accent);color:#120a02}
+  .btn.primary:hover{background:var(--accent2)}
+  .btn.ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+  .btn.ghost:hover{border-color:var(--soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+  .chips li{font-family:Consolas,monospace;font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--soft);background:rgba(255,255,255,.02)}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 8px;letter-spacing:-.6px}
+  .sub{color:var(--mute);margin:0 0 32px;max-width:640px}
+  .work{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+  @media(max-width:820px){.work{grid-template-columns:1fr}}
+  .shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+  .shot img{display:block;width:100%;height:auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{margin:0 0 6px;font-size:21px}
+  .card p{color:var(--soft);margin:0 0 14px;font-size:15.5px}
+  .tag{display:inline-block;font-family:Consolas,monospace;font-size:11.5px;letter-spacing:1.4px;color:var(--lime);text-transform:uppercase;margin-bottom:10px}
+  .facts{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-size:14.5px;color:var(--soft)}
+  .facts li{padding-left:18px;position:relative}
+  .facts li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+  .card-links{display:flex;flex-wrap:wrap;gap:10px}
+  .card-links a{font-size:14px;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+  .card-links a:hover{border-color:var(--accent)}
+  .slides{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .slides figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .slides img{display:block;width:100%;height:auto}
+  .slides figcaption{font-family:Consolas,monospace;font-size:11px;color:var(--mute);padding:7px 10px;text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .price{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:0 0 4px}
+  .price small{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+  @media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .step b{display:block;font-family:Consolas,monospace;color:var(--accent2);font-size:13px;margin-bottom:6px}
+  .step span{font-size:14.5px;color:var(--soft)}
+  details{border:1px solid var(--line);border-radius:12px;padding:15px 18px;background:var(--panel);margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:var(--soft);margin:10px 0 0;font-size:15px}
+  .contact{text-align:center;padding-bottom:88px}
+  .contact .lead{margin-left:auto;margin-right:auto}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top"><i></i>coda-uma</a>
+      <div class="links">
+        <a href="#work">Work</a>
+        <a href="#services">Services &amp; pricing</a>
+        <a href="#process">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Small websites · fast automation · fixed price</p>
+      <h1>Clean websites in 48 hours.<br><span>Automation that runs itself.</span></h1>
+      <p class="lead">I build one-page sites for local businesses and self-updating trackers for people tired of manual spreadsheets. Fixed scope, fixed price, delivered on the day I say.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact">Start a project</a>
+        <a class="btn ghost" href="sample-site.html">See a sample starter site →</a>
+      </div>
+      <ul class="chips">
+        <li>48-hour starter sites</li>
+        <li>2 revision rounds included</li>
+        <li>50% deposit · 50% on delivery</li>
+        <li>2 project slots per week</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Featured work</h2>
+      <p class="sub">Live proof, not mockups — this is running right now.</p>
+      <div class="work">
+        <div class="shot"><img src="assets/og-image.png" alt="PlaySignal — Your week in play. Free games, Steam deals, streaming picks, patch notes, refreshed every 6 hours." width="1200" height="630"></div>
+        <div class="card">
+          <span class="tag">Case study · Live project</span>
+          <h3>PlaySignal — self-updating deals storefront</h3>
+          <p>A single static page that keeps itself fresh: free game giveaways, Steam discounts, streaming picks and patch notes update every 6 hours with zero manual work.</p>
+          <ul class="facts">
+            <li>Python data pipeline pulls 4 public sources with guarded, timeout-safe requests and atomic writes</li>
+            <li>GitHub Actions refreshes the data on a 6-hour schedule and commits it automatically</li>
+            <li>Single-file responsive frontend with filters, saved picks, a 30-second pitch per card and a 7-day calendar</li>
+            <li>Python generator turns any card into a 3-slide vertical carousel + caption, posted by a scheduled browser workflow</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener">Live site ↗</a>
+            <a href="https://github.com/coda-uma/playsignal" target="_blank" rel="noopener">Source code ↗</a>
+            <a href="sample-site.html">Starter site sample ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="slides">
+        <figure><img src="assets/carousel-1.jpg" alt="Slide 1: FREE UNTIL THU 11 AM ET" loading="lazy" width="540" height="960"><figcaption>Carousel slide 1 · hook</figcaption></figure>
+        <figure><img src="assets/carousel-2.jpg" alt="Slide 2: deal facts and price details" loading="lazy" width="540" height="960"><figcaption>Carousel slide 2 · facts</figcaption></figure>
+        <figure><img src="assets/carousel-3.jpg" alt="Slide 3: link in bio call to action" loading="lazy" width="540" height="960"><figcaption>Carousel slide 3 · CTA</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services &amp; pricing</h2>
+      <p class="sub">Pick a fixed-price package. If your job doesn't fit one, tell me what you need and I'll quote it in plain language.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Most popular · 48 hours</span>
+          <h3>Starter one-page site</h3>
+          <p class="price">$150 <small>fixed</small></p>
+          <ul class="facts">
+            <li>Mobile-friendly page: about, services, hours, location</li>
+            <li>Click-to-call, click-to-email and contact section</li>
+            <li>Your photos and colors, or clean placeholders</li>
+            <li>Basic SEO title, description and share image</li>
+            <li>Live link hosted free + source files + handover note</li>
+            <li>2 revision rounds</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">3–7 days</span>
+          <h3>Automated tracker or dashboard</h3>
+          <p class="price">from $250 <small>fixed</small></p>
+          <ul class="facts">
+            <li>Pulls the data source(s) you pick into one clean page or sheet</li>
+            <li>Refreshes on a schedule — no manual copy-paste</li>
+            <li>Mobile-friendly overview with the fields you actually need</li>
+            <li>Handover doc so you can change sources or labels yourself</li>
+            <li>1 source $250 · 2 sources $350 · 3+ custom quote</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">24 hours</span>
+          <h3>Site fix &amp; cleanup</h3>
+          <p class="price">$100 <small>fixed</small></p>
+          <ul class="facts">
+            <li>Fix mobile layout, broken links or forms</li>
+            <li>Repair title, description and social share image</li>
+            <li>Compress images and speed up loading</li>
+            <li>Before/after checklist so you can see what changed</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">48 hours</span>
+          <h3>Contact or booking form</h3>
+          <p class="price">$125 <small>fixed</small></p>
+          <ul class="facts">
+            <li>Working form with email notifications</li>
+            <li>Spam protection and a thank-you message</li>
+            <li>Works on your existing site or a new starter page</li>
+            <li>Optional monthly care plan: $50/mo for small edits and checks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Short, written, no surprises.</p>
+      <div class="steps">
+        <div class="step"><b>01 · SCOPE</b><span>You describe the job. I send a short scope note: what's included, price, delivery date.</span></div>
+        <div class="step"><b>02 · DEPOSIT</b><span>50% deposit to start (100% upfront under $100). PayPal, Zelle, Cash App or Wise.</span></div>
+        <div class="step"><b>03 · BUILD</b><span>First version delivered by the agreed date, with 2 revision rounds included.</span></div>
+        <div class="step"><b>04 · HANDOVER</b><span>Final payment, then live link + source files + short handover note. Optional $50/mo care plan.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <p class="sub">The stuff clients ask before saying yes.</p>
+      <details open><summary>Do I pay for hosting?</summary><p>No. Starter sites are deployed to free static hosting (GitHub Pages) and the files are yours to keep or move later. If you already have hosting, I can work with it.</p></details>
+      <details><summary>Can you write all my content and design my logo?</summary><p>I use the details and photos you give me and polish short lines of text. Full copywriting, logo design and professional photography are not included — I'll use clean placeholders until you have them.</p></details>
+      <details><summary>What if I want changes after delivery?</summary><p>Two revision rounds are included for small changes. New pages, new features or edits more than 30 days after delivery are quoted separately (usually $25–$75).</p></details>
+      <details><summary>Do you guarantee Google rankings or sales?</summary><p>No — nobody honest can. I guarantee the site is delivered on the agreed date, loads fast, works on phones and matches the agreed scope.</p></details>
+      <details><summary>How do I start?</summary><p>Send a message with what you need built or fixed, your deadline and any reference links. I'll reply with a fixed price and delivery date or tell you honestly if it's not a fit.</p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Got something that needs building?</h2>
+      <p class="lead">Tell me what's broken or missing. I'll tell you the price, the day it's done, and whether I'm the right person for it.</p>
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="https://github.com/coda-uma" target="_blank" rel="noopener">Message me on GitHub ↗</a>
+        <a class="btn ghost" href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener">See PlaySignal live ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Built and maintained by coda-uma · Fixed-price websites &amp; automation</div>
+</footer>
+</body>
+</html>
