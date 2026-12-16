@@ -9,7 +9,7 @@ Single static pages, no build step:
 - `index.html` — portfolio, services + pricing, process, FAQ, contact
 - `sample-site.html` — demo one-page starter site for Maple Street Cafe, used as a client-facing sample
 - `pricing.html` — share-card landing link that redirects to `index.html#services`
-- `assets/` — share cards (`og-portfolio.png`, `og-maple-cafe.png`, `og-pricing.png`), PlaySignal share image and carousel slide previews
+- `assets/` — share cards (`og-portfolio-v2.png`, `og-maple-cafe.png`, `og-pricing-v2.png`), PlaySignal share image and carousel slide previews
 
 Social thumbnails are rendered from the HTML sources in the `linkedin-thumbnail` project and copied into `assets/` as `og-*.png`.
 
