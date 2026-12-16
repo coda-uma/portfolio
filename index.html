@@ -47,8 +47,11 @@
   .sub{color:var(--mute);margin:0 0 32px;max-width:640px}
   .work{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
   @media(max-width:820px){.work{grid-template-columns:1fr}}
-  .shot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+  a.shot{display:block;cursor:pointer;text-decoration:none;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--panel);transition:border-color .15s ease,transform .15s ease}
+  a.shot:hover{border-color:var(--accent);transform:translateY(-2px)}
   .shot img{display:block;width:100%;height:auto}
+  .card h3 a{color:inherit;text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .card h3{margin:0 0 6px;font-size:21px}
   .card p{color:var(--soft);margin:0 0 14px;font-size:15.5px}
@@ -60,7 +63,11 @@
   .card-links a{font-size:14px;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
   .card-links a:hover{border-color:var(--accent)}
   .slides{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-  .slides figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .slides figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);transition:border-color .15s ease}
+  .slides figure:hover{border-color:var(--accent)}
+  .slides figure a{display:block;cursor:pointer;text-decoration:none}
+  .slides figure a img{transition:opacity .15s ease}
+  .slides figure a:hover img{opacity:.88}
   .slides img{display:block;width:100%;height:auto}
   .slides figcaption{font-family:Consolas,monospace;font-size:11px;color:var(--mute);padding:7px 10px;text-align:center}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -121,10 +128,10 @@
       <h2>Featured work</h2>
       <p class="sub">Live proof, not mockups — this is running right now.</p>
       <div class="work">
-        <div class="shot"><img src="assets/playsignal-card.png" alt="PlaySignal — Your week in play. Free games, Steam deals, streaming picks, patch notes, refreshed every 6 hours." width="1200" height="630"></div>
+        <a class="shot" href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener" title="Open PlaySignal live ↗" aria-label="Open PlaySignal live site"><img src="assets/playsignal-card.png" alt="PlaySignal — Your week in play. Free games, Steam deals, streaming picks, patch notes, refreshed every 6 hours." width="1200" height="630"></a>
         <div class="card">
           <span class="tag">Case study · Live project</span>
-          <h3>PlaySignal — self-updating deals storefront</h3>
+          <h3><a href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener">PlaySignal — self-updating deals storefront</a></h3>
           <p>A single static page that keeps itself fresh: free game giveaways, Steam discounts, streaming picks and patch notes update every 6 hours with zero manual work.</p>
           <ul class="facts">
             <li>Python data pipeline pulls 4 public sources with guarded, timeout-safe requests and atomic writes</li>
@@ -140,9 +147,9 @@
         </div>
       </div>
       <div class="slides">
-        <figure><img src="assets/carousel-1.jpg" alt="Slide 1: FREE UNTIL THU 11 AM ET" loading="lazy" width="540" height="960"><figcaption>Carousel slide 1 · hook</figcaption></figure>
-        <figure><img src="assets/carousel-2.jpg" alt="Slide 2: deal facts and price details" loading="lazy" width="540" height="960"><figcaption>Carousel slide 2 · facts</figcaption></figure>
-        <figure><img src="assets/carousel-3.jpg" alt="Slide 3: link in bio call to action" loading="lazy" width="540" height="960"><figcaption>Carousel slide 3 · CTA</figcaption></figure>
+        <figure><a href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener" title="Open PlaySignal live ↗"><img src="assets/carousel-1.jpg" alt="Slide 1: FREE UNTIL THU 11 AM ET" loading="lazy" width="540" height="960"></a><figcaption>Carousel slide 1 · hook · click for PlaySignal ↗</figcaption></figure>
+        <figure><a href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener" title="Open PlaySignal live ↗"><img src="assets/carousel-2.jpg" alt="Slide 2: deal facts and price details" loading="lazy" width="540" height="960"></a><figcaption>Carousel slide 2 · facts · click for PlaySignal ↗</figcaption></figure>
+        <figure><a href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener" title="Open PlaySignal live ↗"><img src="assets/carousel-3.jpg" alt="Slide 3: full details on PlaySignal — link in bio" loading="lazy" width="540" height="960"></a><figcaption>Carousel slide 3 · CTA · click for PlaySignal ↗</figcaption></figure>
       </div>
     </div>
   </section>
@@ -243,7 +250,7 @@
   </section>
 </main>
 <footer>
-  <div class="wrap">Built and maintained by coda-uma · Fixed-price websites &amp; automation</div>
+  <div class="wrap">Built and maintained by coda-uma · Fixed-price websites &amp; automation · <a href="https://coda-uma.github.io/playsignal/" target="_blank" rel="noopener" style="color:var(--soft)">PlaySignal live ↗</a></div>
 </footer>
 </body>
 </html>
