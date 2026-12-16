@@ -11,5 +11,5 @@ Single static pages, no build step:
 
 ## Updating
 1. Edit `index.html` or `sample-site.html`.
-2. Add a real contact email or Upwork/Fiverr link in the `#contact` section when ready.
+2. Contact email: codaanduma@gmail.com (in `#contact`).
 3. Commit and push to `main` — GitHub Pages redeploys automatically.
